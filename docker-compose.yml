@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # The Java Scraper Service
+  java-scraper:
+    build: ./java
+    container_name: java-scraper
+    ports:
+      - "8080:8080"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
+  # The PHP Frontend Service
+  php-frontend:
+    build: ./php/php-interview-task
+    container_name: php-frontend
+    ports:
+      - "8000:80"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SESSION_DRIVER=file
+      - CACHE_DRIVER=file
+    depends_on:
+      - java-scraper # Wait for Java to start

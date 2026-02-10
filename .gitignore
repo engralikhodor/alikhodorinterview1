@@ -1,0 +1,16 @@
+# Ignore Java Build Files
+java/target/
+java/*.iml
+.idea/
+
+# Ignore PHP Dependencies
+php/php-interview-task/vendor/
+php/php-interview-task/node_modules/
+php/php-interview-task/.env
+
+# Ignore OS Files
+.DS_Store
+Thumbs.db
+
+# CRITICAL: Ignore Secrets
+.env
